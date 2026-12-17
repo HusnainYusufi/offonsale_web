@@ -45,3 +45,13 @@ export function rupees(amount: number, locale: string): string {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+/** Shown on the legal pages once set (the registered company, not the brand). */
+export const COMPANY = {
+  legalName: process.env.NEXT_PUBLIC_COMPANY_NAME ?? '',
+  address: process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? '',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
+};
+
+export const TOOLS = ['profit-margin', 'cod-returns', 'discount', 'whatsapp-link'] as const;
+export type ToolSlug = (typeof TOOLS)[number];

@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import { jsonLd } from '@/lib/seo';
 
 /** Questions with native <details> (works without JavaScript), plus FAQPage data for search. */
-export async function Faq() {
-  const t = await getTranslations('faq');
+export async function Faq({ from = 'faq' }: { from?: 'faq' | 'pricing.faq' }) {
+  const t = await getTranslations(from);
   const items = t.raw('items') as { q: string; a: string }[];
   const data = {
     '@context': 'https://schema.org',
@@ -11,7 +11,7 @@ export async function Faq() {
     mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
   };
   return (
-    <section className="wrap grid gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:py-36">
+    <section id="faq" className="wrap grid scroll-mt-10 gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:py-36">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
       <h2 className="text-display max-w-[12ch]" data-reveal>{t('title')}</h2>
       <div className="grid">

@@ -1,31 +1,18 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { LegalPage } from '@/components/legal/legal-page';
+import { TERMS } from '@/content/legal';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
-
-const UPDATED = new Date('2026-11-25');
 
 export async function generateMetadata(props: PageProps<'/[locale]/terms'>): Promise<Metadata> {
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale: locale as Locale, path: '/terms', title: t('termsTitle'), description: t('homeDescription') });
+  return pageMetadata({ locale: locale as Locale, path: '/terms', title: t('termsTitle'), description: t('termsDescription') });
 }
 
-export default async function Page(props: PageProps<'/[locale]/terms'>) {
+export default async function Terms(props: PageProps<'/[locale]/terms'>) {
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const [t, meta] = await Promise.all([getTranslations('legal'), getTranslations('meta')]);
-  const sections = t.raw('terms') as { h: string; p: string }[];
-  return (
-    <article className="wrap grid max-w-[48rem] gap-8 pb-28 pt-40">
-      <h1 className="text-display">{meta('termsTitle')}</h1>
-      <p className="text-ink-3">{t('updated', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(UPDATED) })}</p>
-      {sections.map((s) => (
-        <section key={s.h} className="grid gap-2">
-          <h2 className="text-title">{s.h}</h2>
-          <p className="text-ink-2">{s.p}</p>
-        </section>
-      ))}
-    </article>
-  );
+  return <LegalPage kind="terms" sections={TERMS} />;
 }
