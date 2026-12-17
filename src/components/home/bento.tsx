@@ -30,8 +30,9 @@ export async function Bento() {
         {TILES.map(({ key, span, tone }) => (
           <article
             key={key}
+            id={key}
             data-reveal
-            className={`group relative flex flex-col justify-end gap-1.5 overflow-hidden rounded-[1.5rem] border border-line p-5 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 ${span} ${TONE[tone]}`}
+            className={`group relative flex scroll-mt-28 flex-col justify-end gap-1.5 overflow-hidden rounded-[1.5rem] border border-line p-5 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 ${span} ${TONE[tone]}`}
           >
             {key === 'theme' && <ThemeArt />}
             <h3 className="text-card relative">{t(`items.${key}.title`)}</h3>

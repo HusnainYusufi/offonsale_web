@@ -11,8 +11,10 @@
     "aboutDescription": "We are building the commerce platform South Asian and Gulf brands deserve: cash on delivery done right, three languages, and privacy by design.",
     "startTitle": "Start your free trial",
     "startDescription": "Create your OffOnSale store in minutes. 14 days free with every feature. No card needed to start.",
-    "privacyTitle": "Privacy",
-    "termsTitle": "Terms"
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of service",
+    "privacyDescription": "What OffOnSale collects, what it cannot read, who it shares data with and how to use your rights.",
+    "termsDescription": "The agreement for using OffOnSale: free trial, plans and payment, what is allowed, and who is responsible for what."
   },
   "nav": {
     "product": "Product",
@@ -180,11 +182,83 @@
     },
     "compareTitle": "Compare plans",
     "feature": "Feature",
-    "everyPlan": "Included in every plan",
     "yes": "Included",
     "no": "Not included",
     "staffRow": "Staff accounts",
-    "productsRow": "Products"
+    "productsRow": "Products",
+    "commission": "OffOnSale commission on sales",
+    "promises": [
+      {
+        "title": "No commission",
+        "body": "We take 0% of your sales. You pay only your plan. Payment providers and couriers charge their own fees."
+      },
+      {
+        "title": "No contract",
+        "body": "Pay month by month in rupees. Move up, move down or stop whenever you like."
+      },
+      {
+        "title": "Nothing deleted",
+        "body": "If you miss a payment, the store closes to shoppers after 7 days. Your products and orders stay safe."
+      }
+    ],
+    "groups": {
+      "store": "Online store",
+      "selling": "Selling",
+      "checkout": "Checkout",
+      "customers": "Delivery and customers",
+      "growth": "Marketing and reports",
+      "help": "Help"
+    },
+    "rows": {
+      "themes": "Five themes, including Noor",
+      "designer": "Drag-and-drop theme designer",
+      "domain": "Your own domain",
+      "languages": "Urdu, Arabic and English",
+      "ai": "AI store builder (with your own AI key)",
+      "cod": "Cash on delivery with COD Shield",
+      "payments": "JazzCash, Easypaisa and card payments",
+      "discounts": "Discounts and gift cards",
+      "returns": "Returns and exchanges",
+      "drafts": "Draft orders and order editing",
+      "abandoned": "Abandoned checkout recovery",
+      "couriers": "Leopards, PostEx and Trax booking",
+      "accounts": "Customer accounts with passkeys",
+      "reviews": "Product reviews",
+      "privacy": "Encrypted customer details",
+      "campaigns": "Email campaigns and segments",
+      "channels": "Google, Facebook and Instagram channels",
+      "analytics": "Sales reports and live view",
+      "import": "Import from Shopify"
+    },
+    "faq": {
+      "title": "Pricing questions",
+      "items": [
+        {
+          "q": "Which plan should I pick?",
+          "a": "Start with Basic if you work alone and have up to 500 products. Choose Grow when a team packs your orders or you want your brand on the checkout. Choose Plus for a fully custom checkout and no limits."
+        },
+        {
+          "q": "Do you take a cut of my sales?",
+          "a": "No. OffOnSale takes 0% on every plan. Your payment provider and courier charge their own fees, and you deal with them directly."
+        },
+        {
+          "q": "How do I pay?",
+          "a": "Monthly, in Pakistani rupees, by bank transfer, JazzCash or Easypaisa against an invoice. Where card payment is available, a saved card is charged automatically."
+        },
+        {
+          "q": "What happens when the trial ends?",
+          "a": "If you have picked a plan and paid, it starts that day. If not, your store stays open for 7 more days, then closes to shoppers until a plan is paid."
+        },
+        {
+          "q": "What if I reach a limit?",
+          "a": "Everything you have keeps working. To add more products or staff, move to a higher plan. You pay only the difference for the rest of the month."
+        },
+        {
+          "q": "Can I cancel?",
+          "a": "Yes, at any time. Your plan runs to the end of the month you paid for, and there is no cancellation fee."
+        }
+      ]
+    }
   },
   "faq": {
     "title": "Questions, answered",
@@ -222,13 +296,15 @@
   },
   "footer": {
     "tagline": "The store builder for cash on delivery, WhatsApp and three languages.",
-    "product": "Product",
-    "company": "Company",
-    "legal": "Legal",
-    "privacy": "Privacy",
-    "terms": "Terms",
+    "product": "Products",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
     "rights": "© {year} OffOnSale. All rights reserved.",
-    "made": "Made in Pakistan, for the world."
+    "made": "Made in Pakistan, for the world.",
+    "support": "Support",
+    "allTools": "All free tools",
+    "compare": "Compare plans",
+    "questions": "Questions"
   },
   "start": {
     "eyebrow": "Free for 14 days",
@@ -302,6 +378,39 @@
         "title": "Fair pricing",
         "body": "Clear plans in rupees, a real free trial, and no surprise fees on your sales."
       }
+    ],
+    "facts": [
+      {
+        "n": "3",
+        "label": "languages, right to left included"
+      },
+      {
+        "n": "5",
+        "label": "themes, ready to use"
+      },
+      {
+        "n": "0%",
+        "label": "commission on your sales"
+      },
+      {
+        "n": "14",
+        "label": "days free, every feature on"
+      }
+    ],
+    "serveTitle": "Who we build for",
+    "serve": [
+      {
+        "title": "Home and Instagram brands",
+        "body": "You sell in DMs today. Get a real store, a real checkout and orders that confirm themselves."
+      },
+      {
+        "title": "Growing teams",
+        "body": "Give packers, marketers and support only the access they need, and see every change in one log."
+      },
+      {
+        "title": "Brands that want to move",
+        "body": "Bring your products, customers and order history from Shopify, and keep your domain."
+      }
     ]
   },
   "legal": {
@@ -321,7 +430,7 @@
       },
       {
         "h": "Your choices",
-        "p": "Export or delete your store's data at any time from your admin, or write to us and we will help."
+        "p": "Export your products, orders and customers from the admin at any time. To delete your store, ask us and we will do it."
       }
     ],
     "terms": [
@@ -341,11 +450,68 @@
         "h": "Your content",
         "p": "You own your store, products and customer relationships. You are responsible for what you sell and for following local laws."
       }
-    ]
+    ],
+    "summary": "The short version",
+    "contents": "Contents",
+    "englishNote": "The full text below is in English. If it differs from this summary, the English text applies."
   },
   "notFound": {
     "title": "This page sold out.",
     "body": "The page you were looking for isn't here. Let's get you back to something good.",
     "home": "Back to home"
+  },
+  "tools": {
+    "title": "Free tools",
+    "lead": "Simple calculators for online sellers. Free, no account, and your numbers stay in your browser.",
+    "how": "How it works",
+    "currency": "Currency",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "open": "Open WhatsApp",
+    "phoneHint": "Enter a number with its country code",
+    "items": {
+      "profit-margin": {
+        "title": "Profit margin calculator",
+        "body": "Enter what a product costs you and what you sell it for. See your profit, margin and markup.",
+        "how": "Profit is the price minus the cost. Margin is profit as a share of the price. Markup is profit as a share of the cost. Include packaging and delivery in the cost to get a true figure."
+      },
+      "cod-returns": {
+        "title": "COD return cost calculator",
+        "body": "See how much refused cash-on-delivery parcels cost you every month, and what is left as profit.",
+        "how": "Each delivered order earns the price minus the product cost and delivery fee. Each refused parcel costs you the delivery fee and the return fee. We assume returned stock can be sold again."
+      },
+      "discount": {
+        "title": "Discount calculator",
+        "body": "Work out the sale price before you announce it, and check that you still make money.",
+        "how": "The sale price is the original price less the discount. Profit is the sale price minus your cost. If it turns red, the discount is too deep."
+      },
+      "whatsapp-link": {
+        "title": "WhatsApp link maker",
+        "body": "Make a link that opens a WhatsApp chat with you, with a message already typed.",
+        "how": "Put the link in your Instagram bio, ads or product pages. When someone taps it, WhatsApp opens a chat with your number and your message ready to send."
+      }
+    },
+    "fields": {
+      "cost": "Product cost",
+      "price": "Selling price",
+      "orders": "COD orders a month",
+      "delivery": "Delivery fee per order",
+      "returnFee": "Return fee per parcel",
+      "refused": "Refused parcels (%)",
+      "off": "Discount (%)",
+      "phone": "WhatsApp number",
+      "message": "Message (optional)"
+    },
+    "results": {
+      "profit": "Profit per item",
+      "margin": "Margin",
+      "markup": "Markup",
+      "netProfit": "Profit a month",
+      "lost": "Lost to refused parcels",
+      "returned": "Parcels returned",
+      "salePrice": "Sale price",
+      "saved": "Customer saves",
+      "link": "Your link"
+    }
   }
 }

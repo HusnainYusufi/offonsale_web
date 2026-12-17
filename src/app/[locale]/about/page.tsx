@@ -15,6 +15,8 @@ export default async function About(props: PageProps<'/[locale]/about'>) {
   setRequestLocale(locale);
   const t = await getTranslations('about');
   const story = t.raw('story') as string[];
+  const facts = t.raw('facts') as { n: string; label: string }[];
+  const serve = t.raw('serve') as { title: string; body: string }[];
   const values = t.raw('values') as { title: string; body: string }[];
   return (
     <>
@@ -37,6 +39,27 @@ export default async function About(props: PageProps<'/[locale]/about'>) {
             </p>
           ))}
         </div>
+      </section>
+      <section className="wrap pb-24">
+        <dl className="grid grid-cols-2 gap-y-8 border-y border-line py-10 lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse gap-1 pe-4" data-reveal>
+              <dt className="text-ink-3">{f.label}</dt>
+              <dd className="text-display">{f.n}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="wrap grid gap-10 pb-24">
+        <h2 className="text-display max-w-[16ch]" data-reveal>{t('serveTitle')}</h2>
+        <ul className="grid gap-3.5 md:grid-cols-3">
+          {serve.map((s) => (
+            <li key={s.title} className="grid content-start gap-2 rounded-[1.5rem] border border-line bg-surface p-6" data-reveal>
+              <h3 className="text-card">{s.title}</h3>
+              <p className="text-ink-2">{s.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="bg-night py-24 text-white lg:py-32">
         <div className="wrap grid gap-12">

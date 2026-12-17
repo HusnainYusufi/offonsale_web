@@ -1,11 +1,22 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Cta } from '@/components/home/cta';
 import { Faq } from '@/components/home/faq';
 import { PlanCards } from '@/components/home/plan-cards';
 import type { Locale } from '@/i18n/routing';
 import { jsonLd, pageMetadata } from '@/lib/seo';
-import { ALL_FEATURES, PLANS, rupees, SITE_URL } from '@/lib/site';
+import { PLANS, rupees, SITE_URL, type Feature } from '@/lib/site';
+
+/** The comparison table. A paid feature is ticked per plan; every other row is in all plans. */
+const GROUPS: { key: string; rows: string[] }[] = [
+  { key: 'store', rows: ['themes', 'designer', 'domain', 'languages', 'import', 'ai'] },
+  { key: 'selling', rows: ['cod', 'payments', 'discounts', 'returns', 'drafts', 'abandoned'] },
+  { key: 'checkout', rows: ['branding', 'blocks', 'fields', 'rules', 'upsells'] },
+  { key: 'customers', rows: ['couriers', 'accounts', 'reviews', 'privacy'] },
+  { key: 'growth', rows: ['campaigns', 'channels', 'analytics'] },
+  { key: 'help', rows: ['support'] },
+];
 
 export async function generateMetadata(props: PageProps<'/[locale]/pricing'>): Promise<Metadata> {
   const { locale } = await props.params;
@@ -17,7 +28,9 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
   const { locale } = await props.params;
   setRequestLocale(locale);
   const [t, lang] = await Promise.all([getTranslations('pricing'), getLocale()]);
-  const included = t.raw('included') as string[];
+  const start = await getTranslations('start');
+  const timeline = start.raw('timeline') as { when: string; what: string }[];
+  const promises = t.raw('promises') as { title: string; body: string }[];
   const product = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -33,10 +46,15 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
       priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'PKR', unitText: 'MONTH' },
     })),
   };
+  const percent = new Intl.NumberFormat(`${lang}-PK`, { style: 'percent' });
   const cell = (on: boolean) => (
-    <span className={on ? 'text-[oklch(0.55_0.13_163)]' : 'text-ink-4'} aria-label={on ? t('yes') : t('no')}>
-      {on ? '●' : '—'}
-    </span>
+    on ? (
+      <svg viewBox="0 0 20 20" role="img" aria-label={t('yes')} className="size-5 text-violet" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+      </svg>
+    ) : (
+      <span role="img" className="text-ink-4" aria-label={t('no')}>—</span>
+    )
   );
 
   return (
@@ -56,14 +74,26 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
       </section>
 
       <section className="wrap pb-24">
+        <ul className="grid gap-3.5 sm:grid-cols-3">
+          {promises.map((p) => (
+            <li key={p.title} className="grid content-start gap-1.5 rounded-[1.5rem] bg-violet-soft p-6" data-reveal>
+              <h2 className="text-card">{p.title}</h2>
+              <p className="text-[0.95rem] text-ink-2">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="compare" className="wrap scroll-mt-24 pb-24">
         <h2 className="text-display pb-10" data-reveal>{t('compareTitle')}</h2>
-        <div className="overflow-x-auto rounded-[1.5rem] border border-line bg-surface" data-reveal>
-          <table className="w-full min-w-[40rem] border-collapse text-start">
-            <thead>
-              <tr className="border-b border-line">
-                <th scope="col" className="p-5 text-start text-sm font-bold text-ink-3">{t('feature')}</th>
+        {/* Scrolls sideways on phones; from md up the plan names stay in view. */}
+        <div className="overflow-x-auto md:overflow-visible">
+          <table className="w-full min-w-[40rem] table-fixed border-collapse text-start">
+            <thead className="bg-paper md:sticky md:top-[4.5rem] md:z-10 md:shadow-[0_-4.5rem_0_var(--color-paper)]">
+              <tr className="border-b border-line-strong">
+                <th scope="col" className="w-[34%] py-4 text-start text-sm font-bold text-ink-3">{t('feature')}</th>
                 {PLANS.map((p) => (
-                  <th key={p.key} scope="col" className="p-5 text-start">
+                  <th key={p.key} scope="col" className="px-3 py-4 text-start">
                     <span className="block text-lg font-extrabold">{t(`plans.${p.key}.name`)}</span>
                     <span className="text-sm font-semibold text-ink-3">{rupees(p.price, lang)}{t('perMonth')}</span>
                   </th>
@@ -71,42 +101,57 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-line">
-                <th scope="row" className="p-5 text-start font-semibold">{t('staffRow')}</th>
-                {PLANS.map((p) => (
-                  <td key={p.key} className="p-5">{p.staff === null ? t('staffUnlimited') : t('staffLimit', { count: p.staff })}</td>
-                ))}
-              </tr>
-              <tr className="border-b border-line">
-                <th scope="row" className="p-5 text-start font-semibold">{t('productsRow')}</th>
-                {PLANS.map((p) => (
-                  <td key={p.key} className="p-5">{p.products === null ? t('productsUnlimited') : t('productLimit', { count: p.products })}</td>
-                ))}
-              </tr>
-              {ALL_FEATURES.map((f) => (
-                <tr key={f} className="border-b border-line">
-                  <th scope="row" className="p-5 text-start font-semibold">{t(`features.${f}`)}</th>
-                  {PLANS.map((p) => (
-                    <td key={p.key} className="p-5 text-lg">{cell(p.features.includes(f))}</td>
-                  ))}
-                </tr>
-              ))}
-              <tr>
-                <th scope="row" className="p-5 text-start align-top font-semibold">{t('everyPlan')}</th>
-                <td colSpan={3} className="p-5">
-                  <ul className="grid gap-2 sm:grid-cols-2">
-                    {included.map((i) => (
-                      <li key={i} className="flex gap-2"><span className="text-[oklch(0.55_0.13_163)]">●</span>{i}</li>
-                    ))}
-                  </ul>
-                </td>
-              </tr>
+              <Row label={t('staffRow')} cells={PLANS.map((p) => (p.staff === null ? t('staffUnlimited') : t('staffLimit', { count: p.staff })))} />
+              <Row label={t('productsRow')} cells={PLANS.map((p) => (p.products === null ? t('productsUnlimited') : t('productLimit', { count: p.products })))} />
+              <Row label={t('commission')} cells={PLANS.map(() => percent.format(0))} />
             </tbody>
+            {GROUPS.map((g) => (
+              <tbody key={g.key}>
+                <tr>
+                  <th scope="colgroup" colSpan={4} className="pb-3 pt-10 text-start text-card">{t(`groups.${g.key}`)}</th>
+                </tr>
+                {g.rows.map((r) => {
+                  const paid = t.has(`features.${r}`);
+                  return (
+                    <Row
+                      key={r}
+                      label={t(paid ? `features.${r}` : `rows.${r}`)}
+                      cells={PLANS.map((p) => cell(!paid || p.features.includes(r as Feature)))}
+                    />
+                  );
+                })}
+              </tbody>
+            ))}
           </table>
         </div>
       </section>
-      <Faq />
+
+      <section className="bg-night py-20 text-white lg:py-24">
+        <div className="wrap grid gap-10">
+          <h2 className="text-display max-w-[16ch]" data-reveal>{start('timelineTitle')}</h2>
+          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {timeline.map((s) => (
+              <li key={s.when} className="grid content-start gap-2 border-t border-white/20 pt-5" data-reveal>
+                <p className="text-card">{s.when}</p>
+                <p className="text-white/70">{s.what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <Faq from="pricing.faq" />
       <Cta />
     </>
+  );
+}
+
+function Row({ label, cells }: { label: string; cells: ReactNode[] }) {
+  return (
+    <tr className="border-b border-line">
+      <th scope="row" className="py-3.5 pe-4 text-start font-semibold">{label}</th>
+      {cells.map((c, i) => (
+        <td key={i} className="px-3 py-3.5">{c}</td>
+      ))}
+    </tr>
   );
 }
