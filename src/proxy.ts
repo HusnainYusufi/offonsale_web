@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Pages only: not API routes, Next internals, metadata files or static assets.
-  matcher: ['/((?!api|_next|_vercel|.*\\..*|sitemap.xml|robots.txt|opengraph-image).*)'],
+  matcher: ['/((?!api|_next|_vercel|.*\\..*|sitemap.xml|robots.txt|.*opengraph-image).*)'],
 };

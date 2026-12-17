@@ -80,7 +80,7 @@ export function Hero() {
       {/* Fallback gradient (no WebGL, or until the silk is ready). */}
       <div aria-hidden className="absolute inset-0 -z-20 bg-paper">
         <div className="absolute -end-[15%] top-[5%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,oklch(0.75_0.13_165/0.55),transparent_65%)] blur-2xl" />
-        <div className="absolute -end-[5%] bottom-[-10%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,oklch(0.62_0.17_258/0.45),transparent_65%)] blur-2xl" />
+        <div className="absolute -end-[5%] bottom-[-10%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,oklch(0.62_0.2_285/0.45),transparent_65%)] blur-2xl" />
       </div>
       <canvas
         ref={canvas}
@@ -119,23 +119,23 @@ export function Hero() {
 
         {/* The product, in three glances. */}
         <div aria-hidden className="relative hidden h-[26rem] lg:block">
-          <div data-float className="absolute end-0 top-0 w-72 rounded-3xl bg-surface/90 p-5 shadow-[0_30px_70px_-30px_oklch(0.2_0.06_262/0.45)] backdrop-blur-xl">
+          <div data-float className="absolute end-0 top-0 w-64 rounded-2xl bg-surface/90 p-4 shadow-[0_30px_70px_-30px_oklch(0.2_0.06_262/0.45)] backdrop-blur-xl">
             <p className="text-xs font-semibold text-ink-3">{t('cardOrder')}</p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight">Rs 8,450</p>
+            <p className="mt-1 text-xl font-extrabold tracking-tight">Rs 8,450</p>
             <p className="text-sm text-ink-3">{t('cardOrderMeta')}</p>
-            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-emerald-soft px-3 py-2 text-sm font-semibold text-[oklch(0.42_0.1_165)]">
+            <div className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-soft px-3 py-2 text-sm font-semibold text-[oklch(0.42_0.1_165)]">
               <Check />
               {t('cardConfirmed')}
             </div>
           </div>
-          <div data-float className="absolute start-4 top-40 w-60 rounded-3xl bg-night p-5 text-white shadow-[0_30px_70px_-30px_oklch(0.2_0.06_262/0.7)]">
+          <div data-float className="absolute start-4 top-40 w-52 rounded-2xl bg-night p-4 text-white shadow-[0_30px_70px_-30px_oklch(0.2_0.06_262/0.7)]">
             <p className="text-xs font-semibold text-white/60">{t('cardShield')}</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">
               <div className="h-full w-1/5 rounded-full bg-brand" />
             </div>
             <p className="mt-3 text-sm font-semibold">{t('cardShieldMeta')}</p>
           </div>
-          <div data-float className="absolute bottom-2 end-10 rounded-full bg-surface/90 px-5 py-3 text-sm font-bold shadow-[0_20px_50px_-24px_oklch(0.2_0.06_262/0.5)] backdrop-blur-xl">
+          <div data-float className="absolute bottom-2 end-10 rounded-full bg-surface/90 px-4 py-2.5 text-sm font-bold shadow-[0_20px_50px_-24px_oklch(0.2_0.06_262/0.5)] backdrop-blur-xl">
             {t('cardLang')}
           </div>
         </div>

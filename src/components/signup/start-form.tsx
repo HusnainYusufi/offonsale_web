@@ -26,7 +26,7 @@ export function StartForm({ initialPlan, locale }: { initialPlan: string; locale
       action={`${ADMIN_URL}/signup`}
       method="get"
       noValidate
-      className="grid gap-6 rounded-[2rem] border border-line bg-surface/90 p-6 shadow-[0_40px_80px_-50px_oklch(0.2_0.06_262/0.45)] backdrop-blur sm:p-8"
+      className="grid gap-5 rounded-[1.5rem] border border-line bg-surface/90 p-5 shadow-[0_40px_80px_-50px_oklch(0.2_0.06_262/0.45)] backdrop-blur sm:p-7"
       data-reveal
       onSubmit={(e) => {
         const data = new FormData(e.currentTarget);
@@ -51,9 +51,9 @@ export function StartForm({ initialPlan, locale }: { initialPlan: string; locale
             return (
               <label
                 key={key}
-                className={`relative flex cursor-pointer flex-col gap-0.5 rounded-2xl border p-4 transition-[border-color,box-shadow] duration-300 ${
+                className={`relative flex cursor-pointer flex-col gap-0.5 rounded-xl border px-4 py-3 transition-[border-color,box-shadow] duration-300 ${
                   plan === key
-                    ? 'border-transparent shadow-[0_0_0_2px_var(--color-ocean),0_20px_40px_-24px_oklch(0.56_0.18_258/0.6)]'
+                    ? 'border-transparent shadow-[0_0_0_2px_var(--color-violet),0_20px_40px_-24px_oklch(0.54_0.24_293/0.6)]'
                     : 'border-line hover:border-line-strong'
                 }`}
               >
@@ -120,7 +120,7 @@ export function StartForm({ initialPlan, locale }: { initialPlan: string; locale
 }
 
 const input =
-  'h-13 w-full rounded-2xl border border-line-strong bg-paper px-4 text-[1rem] outline-none transition-[box-shadow,border-color] focus:border-ocean focus:shadow-[0_0_0_4px_oklch(0.56_0.18_258/0.15)] aria-[invalid=true]:border-[oklch(0.6_0.2_25)]';
+  'h-13 w-full rounded-2xl border border-line-strong bg-paper px-4 text-[1rem] outline-none transition-[box-shadow,border-color] focus:border-violet focus:shadow-[0_0_0_4px_oklch(0.54_0.24_293/0.15)] aria-[invalid=true]:border-[oklch(0.6_0.2_25)]';
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (

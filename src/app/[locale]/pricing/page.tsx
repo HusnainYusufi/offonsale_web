@@ -43,7 +43,7 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(product)} />
       <section className="relative overflow-hidden pb-20 pt-40">
-        <div aria-hidden className="absolute -top-40 start-1/2 -z-10 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.85_0.09_180/0.6),transparent)] blur-2xl" />
+        <div aria-hidden className="absolute -top-40 start-1/2 -z-10 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.84_0.1_293/0.55),transparent)] blur-2xl" />
         <div className="wrap grid gap-5 pb-16 text-center">
           <p className="eyebrow" data-reveal>{t('eyebrow')}</p>
           <h1 className="text-hero mx-auto max-w-[12ch]" data-reveal>{t('title')}</h1>
@@ -57,7 +57,7 @@ export default async function Pricing(props: PageProps<'/[locale]/pricing'>) {
 
       <section className="wrap pb-24">
         <h2 className="text-display pb-10" data-reveal>{t('compareTitle')}</h2>
-        <div className="overflow-x-auto rounded-[1.75rem] border border-line bg-surface" data-reveal>
+        <div className="overflow-x-auto rounded-[1.5rem] border border-line bg-surface" data-reveal>
           <table className="w-full min-w-[40rem] border-collapse text-start">
             <thead>
               <tr className="border-b border-line">

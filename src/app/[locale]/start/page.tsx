@@ -21,7 +21,7 @@ export default async function Start(props: PageProps<'/[locale]/start'>) {
   return (
     <section className="relative overflow-hidden pb-24 pt-36">
       <div aria-hidden className="absolute -end-40 -top-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,oklch(0.82_0.1_170/0.55),transparent_65%)] blur-2xl" />
-      <div aria-hidden className="absolute -bottom-60 -start-40 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,oklch(0.75_0.12_255/0.4),transparent_65%)] blur-2xl" />
+      <div aria-hidden className="absolute -bottom-60 -start-40 -z-10 size-[40rem] rounded-full bg-[radial-gradient(circle,oklch(0.74_0.15_293/0.4),transparent_65%)] blur-2xl" />
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20">
         <div className="grid content-start gap-6">
           <p className="eyebrow" data-reveal>{t('eyebrow')}</p>
@@ -36,9 +36,9 @@ export default async function Start(props: PageProps<'/[locale]/start'>) {
           </p>
         </div>
         <aside className="lg:sticky lg:top-28 lg:self-start" data-reveal>
-          <div className="grain relative overflow-hidden rounded-[2rem] bg-night p-8 text-white sm:p-10">
+          <div className="grain relative overflow-hidden rounded-[1.5rem] bg-night p-6 text-white sm:p-8">
             <h2 className="text-title">{t('timelineTitle')}</h2>
-            <ol className="relative mt-8 grid gap-8 border-s border-white/15 ps-8">
+            <ol className="relative mt-6 grid gap-6 border-s border-white/15 ps-8">
               {timeline.map((s, i) => (
                 <li key={s.when} className="relative grid gap-1">
                   <span className={`absolute -start-[2.55rem] top-1 size-4 rounded-full ring-4 ring-night ${i === 3 ? 'bg-white/40' : 'bg-brand'}`} />

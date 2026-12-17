@@ -13,7 +13,7 @@ void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
 
 /**
- * Flowing silk in emerald and ocean: domain-warped noise folded into ribbons,
+ * Flowing silk in emerald, ocean and violet: domain-warped noise folded into ribbons,
  * kept to one side so the headline stays on clean paper. The cursor nudges it.
  */
 const fragment = /* glsl */ `
@@ -86,8 +86,10 @@ void main() {
   vec3 paper = vec3(0.961, 0.973, 0.984);
   vec3 emerald = vec3(0.059, 0.624, 0.455);
   vec3 ocean = vec3(0.122, 0.435, 0.878);
+  vec3 violet = vec3(0.486, 0.227, 0.929);
   vec3 mint = vec3(0.72, 0.94, 0.86);
   vec3 col = mix(emerald, ocean, smoothstep(0.15, 0.95, uv.y * 0.6 + uv.x * 0.5 + r.x * 0.35));
+  col = mix(col, violet, smoothstep(0.35, 1.0, (1.0 - uv.y) * 0.75 + uv.x * 0.3 + q.y * 0.35) * 0.8);
   col = mix(col, mint, smoothstep(0.55, 1.0, f + 0.35) * 0.45);
 
   // Silk folds and their sheen.

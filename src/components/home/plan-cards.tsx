@@ -8,35 +8,35 @@ export async function PlanCards() {
   const [t, locale] = await Promise.all([getTranslations('pricing'), getLocale()]);
   const included = t.raw('included') as string[];
   return (
-    <ul className="grid gap-5 lg:grid-cols-3">
+    <ul className="mx-auto grid max-w-[68rem] gap-4 lg:grid-cols-3">
       {PLANS.map((p) => {
         const featured = p.key === 'GROW';
         return (
           <li
             key={p.key}
             data-reveal
-            className={`relative flex flex-col gap-6 rounded-[2rem] p-8 ${
+            className={`relative flex flex-col gap-4 rounded-[1.5rem] p-6 ${
               featured
-                ? 'bg-night text-white shadow-[0_50px_100px_-50px_oklch(0.56_0.18_258/0.9)] lg:-translate-y-4'
+                ? 'bg-night text-white shadow-[0_50px_100px_-50px_oklch(0.54_0.24_293/0.8)] lg:-translate-y-3'
                 : 'border border-line bg-surface'
             }`}
           >
             {featured && (
-              <span className="absolute -top-3.5 start-8 rounded-full bg-brand px-3.5 py-1 text-xs font-bold tracking-wide text-white">
+              <span className="absolute -top-3 start-6 rounded-full bg-brand px-3.5 py-1 text-xs font-bold tracking-wide text-white">
                 {t('popular')}
               </span>
             )}
             <div>
-              <h3 className="text-title">{t(`plans.${p.key}.name`)}</h3>
+              <h3 className="text-card">{t(`plans.${p.key}.name`)}</h3>
               <p className={featured ? 'text-white/65' : 'text-ink-3'}>{t(`plans.${p.key}.tagline`)}</p>
             </div>
             <p className="flex items-baseline gap-1.5">
-              <span className="text-[clamp(2.4rem,4vw,3.25rem)] font-extrabold tracking-[-0.04em] tabular-nums">
+              <span className="text-[clamp(1.9rem,2.8vw,2.4rem)] font-extrabold tracking-[-0.04em] tabular-nums">
                 {rupees(p.price, locale)}
               </span>
               <span className={featured ? 'text-white/60' : 'text-ink-3'}>{t('perMonth')}</span>
             </p>
-            <ul className="grid gap-2.5 text-[0.95rem]">
+            <ul className="grid gap-2 text-[0.9rem]">
               <Li on>{p.staff === null ? t('staffUnlimited') : t('staffLimit', { count: p.staff })}</Li>
               <Li on>{p.products === null ? t('productsUnlimited') : t('productLimit', { count: p.products })}</Li>
               {included.slice(0, 3).map((i) => (

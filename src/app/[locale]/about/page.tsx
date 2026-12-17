@@ -26,7 +26,7 @@ export default async function About(props: PageProps<'/[locale]/about'>) {
         <p className="text-lead max-w-[42rem] text-ink-2" data-reveal>{t('lead')}</p>
       </section>
       <section className="wrap grid gap-10 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-        <div aria-hidden className="grain relative hidden min-h-[28rem] overflow-hidden rounded-[2rem] bg-brand lg:block" data-reveal>
+        <div aria-hidden className="grain relative hidden min-h-[24rem] overflow-hidden rounded-[1.5rem] bg-brand lg:block" data-reveal>
           <div className="absolute -bottom-24 -end-24 size-96 rounded-full border-[3rem] border-white/15" />
           <div className="absolute start-10 top-10 text-[9rem] font-extrabold leading-none text-white/90">اردو</div>
         </div>
@@ -41,11 +41,11 @@ export default async function About(props: PageProps<'/[locale]/about'>) {
       <section className="bg-night py-24 text-white lg:py-32">
         <div className="wrap grid gap-12">
           <h2 className="text-display" data-reveal>{t('valuesTitle')}</h2>
-          <ul className="grid gap-px overflow-hidden rounded-[2rem] bg-white/10 sm:grid-cols-2">
+          <ul className="grid gap-px overflow-hidden rounded-[1.5rem] bg-white/10 sm:grid-cols-2">
             {values.map((v, i) => (
-              <li key={v.title} className="grid gap-3 bg-night p-8 lg:p-10" data-reveal>
+              <li key={v.title} className="grid content-start gap-2 bg-night p-6 lg:p-7" data-reveal>
                 <span className="text-sm font-bold text-white/40">0{i + 1}</span>
-                <h3 className="text-title">{v.title}</h3>
+                <h3 className="text-card">{v.title}</h3>
                 <p className="text-white/70">{v.body}</p>
               </li>
             ))}
