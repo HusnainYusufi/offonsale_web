@@ -27,7 +27,9 @@ export function Story() {
     mm.add("(min-width: 1024px)", () => {
       const el = track.current!;
       const rtl = document.documentElement.dir === "rtl";
-      const distance = () => el.scrollWidth - window.innerWidth + 64;
+      const distance = () => Math.max(0, el.scrollWidth - window.innerWidth + 64);
+      // Wide screens show every card at once: nothing to pin.
+      if (!distance()) return;
       const tween = gsap.to(el, {
         x: () => (rtl ? distance() : -distance()),
         ease: "none",
@@ -49,8 +51,9 @@ export function Story() {
           scrollTrigger: {
             trigger: card,
             containerAnimation: tween,
-            start: "left 85%",
-            end: "left 45%",
+            // Right to left, the cards slide the other way.
+            start: rtl ? "right 15%" : "left 85%",
+            end: rtl ? "right 55%" : "left 45%",
             scrub: true,
           },
         });
@@ -81,24 +84,24 @@ export function Story() {
         </div>
         <div
           ref={track}
-          className="flex flex-col gap-5 px-[var(--gutter)] lg:w-max lg:flex-row lg:gap-6"
+          className="flex flex-col gap-4 px-[var(--gutter)] lg:mx-auto lg:w-max lg:flex-row lg:gap-5"
         >
           {items.map((item, i) => (
             <article
               key={item.tag}
               data-story-card
               data-reveal
-              className="group relative grid min-h-[22rem] gap-5 overflow-hidden rounded-[2rem] border border-line bg-surface p-8 shadow-[0_40px_80px_-50px_oklch(0.2_0.06_262/0.4)] lg:w-[31rem] lg:p-10"
+              className="group relative grid min-h-[17rem] content-start gap-3.5 overflow-hidden rounded-[1.5rem] border border-line bg-surface p-6 shadow-[0_40px_80px_-50px_oklch(0.2_0.06_262/0.4)] lg:w-[24rem] lg:p-7"
             >
               <span className="text-sm font-bold text-ink-4">0{i + 1}</span>
               <div
                 data-story-art
-                className="grid size-20 place-items-center rounded-[1.4rem] bg-brand text-white shadow-[0_20px_40px_-18px_oklch(0.56_0.18_258/0.8)]"
+                className="grid size-14 place-items-center rounded-[1rem] bg-brand text-white shadow-[0_20px_40px_-18px_oklch(0.54_0.24_293/0.7)]"
               >
                 <Art kind={ART[i] ?? "shield"} />
               </div>
-              <p className="eyebrow text-[oklch(0.5_0.12_200)]">{item.tag}</p>
-              <h3 className="text-title">{item.title}</h3>
+              <p className="eyebrow !text-violet-ink">{item.tag}</p>
+              <h3 className="text-card">{item.title}</h3>
               <p className="text-ink-2">{item.body}</p>
             </article>
           ))}
@@ -156,7 +159,7 @@ function Art({ kind }: { kind: (typeof ART)[number] }) {
     ),
   };
   return (
-    <svg viewBox="0 0 32 32" className="size-10">
+    <svg viewBox="0 0 32 32" className="size-7">
       {paths[kind]}
     </svg>
   );

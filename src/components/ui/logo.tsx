@@ -6,7 +6,8 @@ export function Logo({ className }: { className?: string }) {
         <defs>
           <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#0f9f74" />
-            <stop offset="1" stopColor="#1f6fe0" />
+            <stop offset="0.52" stopColor="#1f6fe0" />
+            <stop offset="1" stopColor="#7c3aed" />
           </linearGradient>
         </defs>
         <rect width="64" height="64" rx="18" fill="url(#logo-g)" />

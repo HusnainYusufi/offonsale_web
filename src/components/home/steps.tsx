@@ -30,7 +30,7 @@ export function Steps() {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-night py-24 text-white lg:py-36">
-      <div aria-hidden className="absolute -top-40 end-[-10%] size-[40rem] rounded-full bg-[radial-gradient(circle,oklch(0.56_0.18_258/0.45),transparent_65%)] blur-3xl" />
+      <div aria-hidden className="absolute -top-40 end-[-10%] size-[40rem] rounded-full bg-[radial-gradient(circle,oklch(0.54_0.24_293/0.5),transparent_65%)] blur-3xl" />
       <div className="wrap relative grid gap-16">
         <div className="grid gap-4">
           <p className="eyebrow !text-white/55" data-reveal>{t('eyebrow')}</p>
@@ -41,7 +41,8 @@ export function Steps() {
             <defs>
               <linearGradient id="stepline" x1="0" x2="1">
                 <stop offset="0" stopColor="oklch(0.7 0.14 163)" />
-                <stop offset="1" stopColor="oklch(0.62 0.17 258)" />
+                <stop offset="0.5" stopColor="oklch(0.62 0.17 258)" />
+                <stop offset="1" stopColor="oklch(0.65 0.2 293)" />
               </linearGradient>
             </defs>
             <path ref={line} d="M20 60 C 220 0, 380 120, 600 60 S 980 0, 1180 60" fill="none" stroke="url(#stepline)" strokeWidth="3" strokeLinecap="round" />
@@ -49,7 +50,7 @@ export function Steps() {
           <ol className="relative grid gap-10 lg:grid-cols-3">
             {items.map((s, i) => (
               <li key={s.title} className="grid gap-4" data-reveal>
-                <span className="grid size-14 place-items-center rounded-full bg-brand text-lg font-extrabold shadow-[0_0_0_8px_oklch(0.2_0.06_262)]">
+                <span className="grid size-14 place-items-center rounded-full bg-brand text-lg font-extrabold shadow-[0_0_0_8px_var(--color-night)]">
                   {i + 1}
                 </span>
                 <h3 className="text-title">{s.title}</h3>

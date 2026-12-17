@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* ---- OffOnSale: emerald → ocean on paper, navy ink ----------------------------------- */
+/* ---- OffOnSale: emerald → ocean → violet on paper, navy ink -------------------------- */
 @theme {
   --color-paper: oklch(0.982 0.006 230);
   --color-paper-2: oklch(0.962 0.012 220);
@@ -15,7 +15,10 @@
   --color-emerald-soft: oklch(0.93 0.05 165);
   --color-ocean: oklch(0.56 0.18 258);
   --color-ocean-soft: oklch(0.93 0.04 250);
-  --color-night: oklch(0.2 0.06 262);
+  --color-violet: oklch(0.54 0.24 293);
+  --color-violet-soft: oklch(0.94 0.035 296);
+  --color-violet-ink: oklch(0.46 0.2 293);
+  --color-night: oklch(0.2 0.07 280);
 
   --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
@@ -33,7 +36,7 @@
 }
 
 :root {
-  --brand: linear-gradient(120deg, var(--color-emerald), var(--color-ocean));
+  --brand: linear-gradient(120deg, var(--color-emerald), var(--color-ocean) 52%, var(--color-violet));
   --gutter: clamp(1rem, 4vw, 3rem);
   color-scheme: light;
 }
@@ -79,6 +82,13 @@
   letter-spacing: -0.02em;
   font-weight: 750;
 }
+/* Headings inside cards. */
+@utility text-card {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+}
 @utility text-lead {
   font-size: clamp(1.075rem, 1.35vw, 1.3rem);
   line-height: 1.55;
@@ -120,10 +130,10 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklch, var(--color-emerald) 35%, transparent);
+  background: color-mix(in oklch, var(--color-violet) 28%, transparent);
 }
 :focus-visible {
-  outline: 2px solid var(--color-ocean);
+  outline: 2px solid var(--color-violet);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -191,7 +201,7 @@ html.lenis body {
   background: var(--brand);
   color: white;
   box-shadow:
-    0 14px 34px -14px oklch(0.56 0.18 258 / 0.7),
+    0 14px 34px -14px oklch(0.54 0.24 293 / 0.6),
     inset 0 1px 0 oklch(1 0 0 / 0.25);
 }
 .btn-ghost {
@@ -206,7 +216,7 @@ html.lenis body {
   }
   .btn-primary:hover {
     box-shadow:
-      0 20px 40px -14px oklch(0.56 0.18 258 / 0.8),
+      0 20px 40px -14px oklch(0.54 0.24 293 / 0.7),
       inset 0 1px 0 oklch(1 0 0 / 0.25);
   }
 }
